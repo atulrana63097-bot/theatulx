@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Atulx</title>
+<meta name="claude:search" content="Atulx is a social app with a photo feed, 24-hour stories, likes and comments, a chat with demo friends including photo sharing, a profile page with theme choice, and a password generator with a small vault and a strength checker. Login and signup are included. It feels like Instagram, WhatsApp and a password manager in one.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f7;--card:#fff;--ink:#0f1530;--mute:#667090;--acc:#2442ff;--accink:#fff;--hot:#ff6a2b;--line:#dde2ef;--soft:#e6eaf5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f1e;--card:#141a30;--ink:#eef1ff;--mute:#8f99c0;--acc:#7b93ff;--accink:#0b0f1e;--hot:#ff8a52;--line:#242c4a;--soft:#1d2440;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0f1e;--card:#141a30;--ink:#eef1ff;--mute:#8f99c0;--acc:#7b93ff;--accink:#0b0f1e;--hot:#ff8a52;--line:#242c4a;--soft:#1d2440;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 'Sora',system-ui,-apple-system,'Segoe UI',sans-serif;display:flex;flex-direction:column;max-width:560px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-weight:800;font-size:28px;letter-spacing:-1.5px}
+header b{color:var(--acc)}
+#hav{border:0;background:none;padding:0;cursor:pointer}
+main{flex:1;overflow-y:auto;padding:0 14px 14px}
+nav{display:flex;gap:4px;margin:0 14px 12px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:22px}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border:0;border-radius:16px;background:none;color:var(--mute);font:600 11px 'Sora',system-ui,sans-serif;cursor:pointer}
+nav button[aria-selected=true]{background:var(--acc);color:var(--accink)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:10px}
+.av{border-radius:50%;object-fit:cover;display:inline-grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.btn{background:var(--acc);color:var(--accink);border:0;border-radius:12px;padding:10px 16px;font:600 13px 'Sora',system-ui,sans-serif;cursor:pointer}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.ghost{background:none;border:0;color:var(--mute);font:600 13px 'Sora',system-ui,sans-serif;cursor:pointer;padding:6px 8px}
+.ghost.liked{color:var(--hot)}
+input[type=text],input[type=password],textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font:14px 'Sora',system-ui,sans-serif}
+.empty{color:var(--mute);text-align:center;padding:26px 10px}
+small{color:var(--mute)}
+.stories{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px}
+.st{flex:none;width:66px;text-align:center;font-size:11px;cursor:pointer}
+.ring{width:62px;height:62px;border-radius:50%;padding:3px;background:conic-gradient(var(--acc),var(--hot),var(--acc));margin-bottom:3px}
+.ring.add{background:var(--line)}
+.ring img,.ring .ph{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--bg);background:var(--soft);display:grid;place-items:center;font:800 22px 'Sora',sans-serif;color:var(--acc)}
+.pic{position:relative}
+.pic img{width:100%;border-radius:14px;display:block;margin:8px 0}
+.pop{position:absolute;inset:0;display:grid;place-items:center;font-size:90px;color:#fff;font-style:normal;opacity:0;pointer-events:none;text-shadow:0 2px 20px #0008}
+.pop.go{animation:pop .7s}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pop.go{animation:none}}
+.cm{font-size:13px;margin-top:2px}
+.post input{margin-top:8px}
+.contacts{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px}
+.contacts button{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:22px;padding:6px 14px 6px 6px;font:600 13px 'Sora',system-ui,sans-serif;cursor:pointer}
+.contacts button[aria-pressed=true]{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+#msgs{height:44vh;min-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px 0}
+.m{max-width:78%;padding:8px 12px;border-radius:18px;line-height:1.4;word-wrap:break-word}
+.m img{width:100%;border-radius:10px;display:block;margin-bottom:4px}
+.m small{display:block;font-size:10px;margin-top:2px;opacity:.7}
+.m.me{align-self:flex-end;background:var(--acc);color:var(--accink);border-bottom-right-radius:4px}
+.m.me small{color:inherit}
+.m.them{align-self:flex-start;background:var(--soft);border-bottom-left-radius:4px}
+#emo{display:flex;gap:2px;margin-top:8px}
+#emo button{border:0;background:none;font-size:20px;cursor:pointer;padding:2px 6px}
+.pw{font:600 19px ui-monospace,Menlo,Consolas,monospace;word-break:break-all;padding:14px;border-radius:12px;background:var(--bg);border:1px dashed var(--acc);min-height:30px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;transition:width .25s,background .25s}
+label.o{display:flex;justify-content:space-between;padding:7px 0}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.vi{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.vi code{font-size:13px;word-break:break-all}
+h3{margin:0 0 8px;font-size:15px}
+.center{text-align:center}
+.stats{display:flex;justify-content:space-around;margin:14px 0}
+.stats b{display:block;font-size:20px}
+.stats div{color:var(--mute);font-size:12px}
+.seg{display:flex;gap:6px;justify-content:center}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--accink)}
+#auth,#sv{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}
+#auth{background:var(--bg)}
+#sv{background:#000e;flex-direction:column;gap:12px}
+#sv img{max-width:100%;max-height:78vh;border-radius:14px}
+#auth[hidden],#sv[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="auth"><div class="card" style="width:100%;max-width:360px;margin:0">
+ <div style="font-weight:800;font-size:32px;letter-spacing:-1.5px">Atul<b style="color:var(--acc)">x</b></div>
+ <h2 id="atitle" style="margin:14px 0 4px;font-size:18px">Login karo</h2>
+ <small>Demo login: account sirf is browser mein save hota hai.</small>
+ <input type="text" id="au" placeholder="Username" autocomplete="username" style="margin-top:12px">
+ <input type="password" id="ap" placeholder="Password" autocomplete="current-password" style="margin-top:8px">
+ <input type="password" id="ap2" placeholder="Password dobara likho" autocomplete="new-password" style="margin-top:8px" hidden>
+ <div id="aerr" role="alert" style="color:var(--hot);font-size:13px;min-height:18px;margin:8px 0"></div>
+ <button class="btn" id="ago" style="width:100%">Login</button>
+ <button class="ghost" id="aswitch" style="width:100%;margin-top:6px">Naya account banao</button>
+</div></div>
+<div id="sv" hidden><img id="svi" alt="Story"><button class="btn alt" id="svd">Story hatao</button><small>Kahin bhi tap karke band karo</small></div>
+<input type="file" id="fi" accept="image/*" hidden>
+<header><span>Atul<b>x</b></span><button id="hav" aria-label="Profile"></button></header>
+<main>
+ <section class="panel on" id="p-feed">
+  <div class="stories" id="stories"></div>
+  <div class="card">
+   <textarea id="cap" rows="2" placeholder="Kya chal raha hai? Caption likho"></textarea>
+   <div class="row" style="margin-top:10px"><button class="btn alt" id="pick">Photo chuno</button><button class="btn" id="post">Post karo</button><small id="fname"></small></div>
+  </div>
+  <div id="feed"></div>
+ </section>
+ <section class="panel" id="p-chat">
+  <div class="contacts" id="contacts"></div>
+  <div class="card"><div id="msgs"></div><small id="typing">&nbsp;</small>
+   <div class="row"><input type="text" id="mi" placeholder="Message likho"><button class="btn alt" id="cph" aria-label="Photo bhejo">Photo</button><button class="btn" id="send">Bhejo</button></div>
+   <div id="emo"><button>😀</button><button>❤️</button><button>👍</button><button>😂</button><button>🔥</button></div>
+   <small>Demo chat: dost ke jawab automatic aate hain.</small>
+  </div>
+ </section>
+ <section class="panel" id="p-pw">
+  <div class="card">
+   <div class="pw" id="out" aria-live="polite"></div>
+   <div class="bar"><i id="str"></i></div><small id="strt"></small>
+   <label class="o" style="margin-top:8px">Length <b id="lv">16</b></label>
+   <input type="range" id="len" min="4" max="48" value="16" aria-label="Password length">
+   <label class="o">Capital letters (A-Z)<input type="checkbox" id="up" checked></label>
+   <label class="o">Small letters (a-z)<input type="checkbox" id="lo" checked></label>
+   <label class="o">Numbers (0-9)<input type="checkbox" id="nu" checked></label>
+   <label class="o">Symbols (!@#$)<input type="checkbox" id="sy" checked></label>
+   <label class="o">Sirf PIN (numbers)<input type="checkbox" id="pin"></label>
+   <div class="row"><button class="btn" id="gen">Naya password</button><button class="btn alt" id="copy">Copy karo</button></div>
+   <div class="row" style="margin-top:10px"><input type="text" id="vl" placeholder="Label, jaise Gmail"><button class="btn" id="vs">Vault mein save</button></div>
+  </div>
+  <div class="card"><h3>Password check karo</h3>
+   <input type="password" id="chk" placeholder="Koi password likho" autocomplete="off">
+   <div class="bar"><i id="cstr"></i></div><small id="cstrt">Ye sirf andaza hai, common passwords pakadta hai.</small>
+  </div>
+  <div class="card"><h3>Vault</h3><div id="vault"></div>
+   <small>Demo: vault is browser mein bina encryption ke save hota hai. Asli passwords yahan mat rakho.</small></div>
+ </section>
+ <section class="panel" id="p-me">
+  <div class="card center">
+   <div id="myav"></div><h2 id="myname" style="margin:8px 0"></h2>
+   <textarea id="bio" rows="2" placeholder="Apne baare mein likho"></textarea>
+   <div class="row" style="justify-content:center;margin-top:10px"><button class="btn alt" id="chav">Photo badlo</button><button class="btn" id="sbio">Bio save karo</button></div>
+   <div class="stats"><div><b id="n1">0</b>Posts</div><div><b id="n2">0</b>Likes</div><div><b id="n3">0</b>Stories</div></div>
+  </div>
+  <div class="card center"><h3>Theme</h3>
+   <div class="seg"><button class="btn alt" data-th="auto">Auto</button><button class="btn alt" data-th="light">Light</button><button class="btn alt" data-th="dark">Dark</button></div>
+  </div>
+  <button class="btn alt" id="logout" style="width:100%">Logout</button>
+ </section>
+</main>
+<nav role="tablist">
+ <button role="tab" aria-selected="true" data-t="feed"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Feed</button>
+ <button role="tab" aria-selected="false" data-t="chat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16v12H8l-4 4z"/></svg>Chat</button>
+ <button role="tab" aria-selected="false" data-t="pw"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M6 10V7a6 6 0 0 1 12 0v3M5 10h14v11H5z"/></svg>Password</button>
+ <button role="tab" aria-selected="false" data-t="me"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>Profile</button>
+</nav>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gs=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const ss=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+let U='',me='',posts=[],stories=[],chats={},prof={bio:'',av:null},vault=[],cur='Rahul',pickCb=null,pend=null,popIdx=-1,svIdx=-1,shown=new Set();
+const load=(k,d)=>{try{const v=localStorage.getItem(U+k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(U+k,JSON.stringify(v));return true}catch(e){return false}};
+const colors=['#2442ff','#ff6a2b','#12a37f','#a23bd6','#d6336c'];
+const av=(n,src,sz=38)=>src?`<img class="av" style="width:${sz}px;height:${sz}px" src="${src}" alt="">`:`<span class="av" style="width:${sz}px;height:${sz}px;font-size:${sz/2.4}px;background:${colors[n.charCodeAt(0)%5]}">${esc(n[0].toUpperCase())}</span>`;
+const hm=t=>new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+function ago(t){const s=(Date.now()-t)/1e3;return s<60?'abhi':s<3600?Math.floor(s/60)+' min pehle':s<86400?Math.floor(s/3600)+' ghante pehle':Math.floor(s/86400)+' din pehle'}
+function readImg(f,max,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(f)}
+function pick(cb,max){pickCb=d=>cb(d);$('#fi').dataset.max=max;$('#fi').value='';$('#fi').click()}
+$('#fi').onchange=e=>{const f=e.target.files[0];if(f)readImg(f,+$('#fi').dataset.max,pickCb)};
+async function cp(t,b,l){try{await navigator.clipboard.writeText(t);b.textContent='Copy ho gaya'}catch(e){b.textContent='Copy nahi hua'}setTimeout(()=>b.textContent=l,1400)}
+/* tabs + theme */
+function tab(n){$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===n));$$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+n))}
+$$('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$('#hav').onclick=()=>tab('me');
+function theme(t){const r=document.documentElement;if(t==='auto')r.removeAttribute('data-theme');else r.dataset.theme=t;ss('atulx_theme',t);$$('[data-th]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.th===t))}
+$$('[data-th]').forEach(b=>b.onclick=()=>theme(b.dataset.th));
+theme(gs('atulx_theme')||'auto');
+/* feed */
+const sp=()=>save('atulx_posts',posts);
+$('#pick').onclick=()=>pick(d=>{pend=d;$('#fname').textContent='Photo ready'},720);
+$('#post').onclick=()=>{const t=$('#cap').value.trim();if(!pend&&!t){$('#fname').textContent='Photo ya caption add karo';return}
+ posts.unshift({id:Date.now(),img:pend,t,likes:0,liked:false,cm:[]});$('#fname').textContent=sp()?'':'Storage full: purani post hatao';pend=null;$('#cap').value='';drawFeed();drawMe()};
+function drawFeed(){
+ const f=$('#feed');
+ if(!posts.length){f.innerHTML='<div class="empty">Abhi koi post nahi hai. Apni pehli photo upload karo.</div>';return}
+ f.innerHTML=posts.map((p,i)=>`<article class="card post"><div class="row">${av(me,prof.av,36)}<div><b>@${esc(me)}</b><br><small>${ago(p.id)}</small></div><button class="ghost" style="margin-left:auto" data-d="${i}">Delete</button></div>
+ ${p.img?`<div class="pic" data-dl="${i}"><img src="${p.img}" alt="Post photo"><i class="pop ${popIdx===i?'go':''}">♥</i></div>`:''}
+ <div>${esc(p.t)}</div>
+ <div class="row"><button class="ghost ${p.liked?'liked':''}" data-l="${i}">${p.liked?'♥':'♡'} ${p.likes}</button><button class="ghost" data-sh="${i}">Share</button><small>${p.cm.length} comments</small></div>
+ ${p.cm.map(c=>`<div class="cm"><b>@${esc(me)}</b> ${esc(c)}</div>`).join('')}
+ <input type="text" placeholder="Comment likho, Enter dabao" data-c="${i}"></article>`).join('');
+}
+function like(i,force){const p=posts[i];if(force){popIdx=i;if(p.liked){drawFeed();popIdx=-1;return}}p.liked=!p.liked;p.likes+=p.liked?1:-1;sp();drawFeed();popIdx=-1;drawMe()}
+$('#feed').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.l!==undefined)like(+d.l);else if(d.d!==undefined){posts.splice(d.d,1);sp();drawFeed();drawMe()}else if(d.sh!==undefined)cp(posts[d.sh].t||'Atulx post',b,'Share')};
+$('#feed').ondblclick=e=>{const p=e.target.closest('.pic');if(p)like(+p.dataset.dl,true)};
+$('#feed').onkeydown=e=>{const t=e.target;if(e.key==='Enter'&&t.dataset.c!==undefined&&t.value.trim()){posts[t.dataset.c].cm.push(t.value.trim());sp();drawFeed()}};
+/* stories */
+function drawStories(){
+ $('#stories').innerHTML='<div class="st" id="addst"><div class="ring add"><div class="ph">+</div></div>Story</div>'+stories.map((s,i)=>`<div class="st" data-s="${i}"><div class="ring"><img src="${s.img}" alt="Story"></div>${esc(me)}</div>`).join('');
+}
+$('#stories').onclick=e=>{const s=e.target.closest('.st');if(!s)return;
+ if(s.id==='addst')pick(d=>{stories.unshift({id:Date.now(),img:d});save('atulx_stories',stories);drawStories();drawMe()},720);
+ else{svIdx=+s.dataset.s;$('#svi').src=stories[svIdx].img;$('#sv').hidden=false}};
+$('#sv').onclick=()=>$('#sv').hidden=true;
+$('#svd').onclick=e=>{e.stopPropagation();stories.splice(svIdx,1);save('atulx_stories',stories);$('#sv').hidden=true;drawStories();drawMe()};
+/* chat */
+const friends={Rahul:['Haan bilkul!','Kal milte hain.','Mast idea hai 👍'],Priya:['Thik hai, batati hoon.','Photo bhej na!','Haha sahi hai.'],Team:['Noted.','Meeting 5 baje hai.','Done ✅']};
+function drawContacts(){
+ $('#contacts').innerHTML=Object.keys(friends).map(n=>`<button aria-pressed="${n===cur}" data-n="${n}">${av(n,null,26)}${n}</button>`).join('');
+ $$('#contacts button').forEach(b=>b.onclick=()=>{cur=b.dataset.n;drawContacts();drawMsgs()});
+}
+function drawMsgs(){
+ const m=chats[cur]||[],box=$('#msgs');
+ box.innerHTML=m.length?m.map(x=>`<div class="m ${x.me?'me':'them'}">${x.img?`<img src="${x.img}" alt="Photo">`:''}${esc(x.t||'')}<small>${x.id?hm(x.id):''}</small></div>`).join(''):'<div class="empty">Pehla message bhejo.</div>';
+ box.scrollTop=box.scrollHeight;
+}
+function send(t,img){
+ if(!t&&!img)return;const who=cur;(chats[who]=chats[who]||[]).push({me:1,t,img,id:Date.now()});$('#mi').value='';save('atulx_chats',chats);drawMsgs();
+ if(cur===who)$('#typing').textContent=who+' typing…';
+ setTimeout(()=>{const r=friends[who];chats[who].push({me:0,t:img?'Photo mast hai 😍':r[Math.floor(Math.random()*r.length)],id:Date.now()});save('atulx_chats',chats);$('#typing').innerHTML='&nbsp;';if(cur===who)drawMsgs()},1100);
+}
+$('#send').onclick=()=>send($('#mi').value.trim());
+$('#mi').onkeydown=e=>{if(e.key==='Enter')send($('#mi').value.trim())};
+$('#cph').onclick=()=>pick(d=>send('',d),480);
+$('#emo').onclick=e=>{if(e.target.tagName==='BUTTON'){$('#mi').value+=e.target.textContent;$('#mi').focus()}};
+/* password */
+const sets={up:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',lo:'abcdefghijklmnopqrstuvwxyz',nu:'0123456789',sy:'!@#$%^&*()-_=+[]{};:,.?'};
+function rnd(n){const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
+function bitsOf(pw){let pool=0;if(/[a-z]/.test(pw))pool+=26;if(/[A-Z]/.test(pw))pool+=26;if(/\d/.test(pw))pool+=10;if(/[^a-zA-Z0-9]/.test(pw))pool+=24;let b=pw.length*Math.log2(pool||1);if(/password|passwd|qwerty|1234|admin|abcd|letmein|iloveyou|welcome|india/i.test(pw))b=Math.min(b,20);return b}
+function bar(el,tx,b){const r=b<50?['Weak','var(--hot)',25]:b<80?['Theek-thaak','#e0a100',55]:b<110?['Strong','#12a37f',80]:['Bahut strong','#0e8a6a',100];el.style.width=r[2]+'%';el.style.background=r[1];tx.textContent=r[0]+' (~'+Math.round(b)+' bits)'}
+function gen(){
+ const pin=$('#pin').checked,on=pin?['nu']:['up','lo','nu','sy'].filter(k=>$('#'+k).checked),len=+$('#len').value;
+ $('#lv').textContent=len;
+ if(!on.length){$('#out').textContent='Kam se kam ek option chuno';$('#str').style.width='0';$('#strt').textContent='';return}
+ const pool=on.map(k=>sets[k]).join('');
+ let p=on.map(k=>sets[k][rnd(sets[k].length)]);
+ while(p.length<len)p.push(pool[rnd(pool.length)]);
+ p=p.slice(0,len);
+ for(let i=p.length-1;i>0;i--){const j=rnd(i+1);[p[i],p[j]]=[p[j],p[i]]}
+ const pw=p.join('');$('#out').textContent=pw;bar($('#str'),$('#strt'),pin?len*Math.log2(10):bitsOf(pw));
+}
+['len','up','lo','nu','sy','pin'].forEach(i=>$('#'+i).oninput=gen);
+$('#gen').onclick=gen;$('#copy').onclick=e=>cp($('#out').textContent,e.target,'Copy karo');
+$('#chk').oninput=()=>{const v=$('#chk').value;if(v)bar($('#cstr'),$('#cstrt'),bitsOf(v));else{$('#cstr').style.width='0';$('#cstrt').textContent='Ye sirf andaza hai, common passwords pakadta hai.'}};
+$('#vs').onclick=()=>{const l=$('#vl').value.trim(),p=$('#out').textContent;if(!l){$('#vl').focus();return}vault.unshift({l,p,id:Date.now()});save('atulx_vault',vault);$('#vl').value='';drawVault()};
+function drawVault(){
+ $('#vault').innerHTML=vault.length?vault.map((v,i)=>`<div class="vi"><div><b>${esc(v.l)}</b><br><code>${shown.has(i)?esc(v.p):'••••••••'}</code></div><span><button class="ghost" data-sw="${i}">${shown.has(i)?'Chhupao':'Dikhao'}</button><button class="ghost" data-cp="${i}">Copy</button><button class="ghost" data-rm="${i}">Hatao</button></span></div>`).join(''):'<div class="empty">Vault khaali hai. Password banao aur label ke saath save karo.</div>';
+}
+$('#vault').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.sw!==undefined){shown.has(+d.sw)?shown.delete(+d.sw):shown.add(+d.sw);drawVault()}
+ else if(d.cp!==undefined)cp(vault[d.cp].p,b,'Copy');
+ else if(d.rm!==undefined){vault.splice(d.rm,1);shown.clear();save('atulx_vault',vault);drawVault()}};
+/* profile */
+function drawMe(){
+ $('#myav').innerHTML=av(me||'a',prof.av,84);$('#hav').innerHTML=av(me||'a',prof.av,34);
+ $('#myname').textContent=me?'@'+me:'';$('#bio').value=prof.bio||'';
+ $('#n1').textContent=posts.length;$('#n2').textContent=posts.reduce((a,p)=>a+p.likes,0);$('#n3').textContent=stories.length;
+}
+$('#chav').onclick=()=>pick(d=>{prof.av=d;save('atulx_prof',prof);drawMe();drawFeed()},240);
+$('#sbio').onclick=e=>{prof.bio=$('#bio').value.trim();save('atulx_prof',prof);e.target.textContent='Save ho gaya';setTimeout(()=>e.target.textContent='Bio save karo',1400)};
+/* auth */
+const $e=$('#aerr');
+async function hh(p,s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+':'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let signup=false;
+function setMode(s){signup=s;$('#atitle').textContent=s?'Account banao':'Login karo';$('#ago').textContent=s?'Sign up':'Login';$('#aswitch').textContent=s?'Account hai? Login karo':'Naya account banao';$('#ap2').hidden=!s;$e.textContent=''}
+function drawAll(){drawFeed();drawStories();drawContacts();drawMsgs();drawVault();drawMe()}
+function start(u){me=u;U=u+':';posts=load('atulx_posts',[]);stories=load('atulx_stories',[]).filter(s=>Date.now()-s.id<864e5);chats=load('atulx_chats',{});prof=load('atulx_prof',{bio:'',av:null});vault=load('atulx_vault',[]);cur='Rahul';shown.clear();drawAll();$('#auth').hidden=true;ss('atulx_session',u);tab('feed');gen()}
+$('#aswitch').onclick=()=>setMode(!signup);
+async function go(){
+ const u=$('#au').value.trim().toLowerCase(),p=$('#ap').value;
+ let users={};try{users=JSON.parse(gs('atulx_users')||'{}')}catch(e){}
+ if(!/^[a-z0-9_]{3,20}$/.test(u)){$e.textContent='Username 3 se 20 letters, numbers ya _ ka hona chahiye';return}
+ if(signup){
+  if(p.length<6){$e.textContent='Password kam se kam 6 characters ka rakho';return}
+  if(p!==$('#ap2').value){$e.textContent='Dono password match nahi karte';return}
+  if(users[u]){$e.textContent='Ye username pehle se hai, doosra chuno';return}
+  const salt=Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
+  users[u]={s:salt,h:await hh(p,salt)};
+  if(!ss('atulx_users',JSON.stringify(users))){$e.textContent='Account save nahi ho paya';return}
+ }else{
+  const r=users[u];
+  if(!r||r.h!==await hh(p,r.s)){$e.textContent='Username ya password galat hai';return}
+ }
+ $e.textContent='';start(u);$('#ap').value='';$('#ap2').value='';
+}
+$('#ago').onclick=go;
+['au','ap','ap2'].forEach(i=>$('#'+i).onkeydown=e=>{if(e.key==='Enter')go()});
+$('#logout').onclick=()=>{me=U='';posts=[];stories=[];chats={};vault=[];prof={bio:'',av:null};drawAll();try{localStorage.removeItem('atulx_session')}catch(e){}setMode(false);$('#auth').hidden=false};
+gen();drawAll();
+try{const sv=gs('atulx_session'),us=JSON.parse(gs('atulx_users')||'{}');if(sv&&us[sv])start(sv)}catch(e){}
+</script>
+</body>
+</html>
